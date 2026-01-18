@@ -1,0 +1,16 @@
+# Core dependencies
+music21>=9.0.0
+pdf2image>=1.16.0
+abjad>=3.19
+midi2audio>=0.1.1
+pydub>=0.25.0
+gradio>=4.0.0
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# OMR (install separately due to heavy dependencies)
+# homr>=0.3.0
+
+# Development
+pytest>=7.0.0
+pytest-cov>=4.0.0
