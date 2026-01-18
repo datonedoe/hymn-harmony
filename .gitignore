@@ -33,6 +33,7 @@ env/
 
 # Generated output files
 *.pickle
+*.pkl
 
 # IDE
 .idea/
