@@ -1,0 +1,49 @@
+KEY: G Minor
+TIME: 2/4
+# Như hạt miến gieo vào lòng đất
+D4 0.5
+D4 0.5
+G4 1.0
+G4 0.5
+A4 0.5
+Bb4 1.0
+# Chịu nát tan mới trổ sinh bông hạt vàng
+A4 0.5
+G4 0.5
+D5 1.0
+C5 0.5
+Bb4 0.5
+A4 1.0
+G4 0.5
+F#4 0.5
+G4 1.0
+# Tựa làn trầm hương thơm bay về thiên đường
+D5 0.5
+D5 0.5
+G5 1.0
+F5 0.5
+Eb5 0.5
+D5 1.0
+C5 0.5
+D5 0.5
+Bb4 1.0
+A4 0.5
+G4 0.5
+A4 1.0
+# Cùng ngàn lời kinh ban mai chiều đến
+D4 0.5
+D4 0.5
+G4 1.0
+A4 0.5
+G4 0.5
+Bb4 1.0
+A4 0.5
+G4 0.5
+D5 1.0
+# Nguyện xin Chúa thương nhận cho
+C5 0.5
+Bb4 0.5
+A4 1.0
+G4 0.5
+F#4 0.5
+G4 2.0
