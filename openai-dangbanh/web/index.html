@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hymn Harmony Viewer</title>
+    <style>
+      :root { color-scheme: light; }
+      body {
+        font-family: Georgia, "Times New Roman", serif;
+        margin: 24px;
+      }
+      #score {
+        border: 1px solid #333;
+        padding: 12px;
+        min-height: 120px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .note {
+        font-size: 0.9rem;
+        color: #444;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hymn Harmony Viewer</h1>
+    <div class="row">
+      <input type="file" id="fileInput" accept=".xml,.mxl,.musicxml" />
+      <button id="loadDefault">Load data/score.musicxml</button>
+    </div>
+    <p class="note">Requires `verovio-toolkit.js` in this folder to render MusicXML.</p>
+    <div id="score">Score will render here.</div>
+    <h2>Audio</h2>
+    <audio id="audio" controls src="../outputs/score_harmony.mp3">
+      Your browser does not support the audio element.
+    </audio>
+    <script src="verovio-toolkit.js"></script>
+    <script>
+      const scoreEl = document.getElementById("score");
+      const fileInput = document.getElementById("fileInput");
+      const loadDefault = document.getElementById("loadDefault");
+
+      function renderMusicXML(xmlText) {
+        if (typeof verovio === "undefined") {
+          scoreEl.textContent =
+            "verovio-toolkit.js not found. Place it next to this HTML file.";
+          return;
+        }
+        const toolkit = new verovio.toolkit();
+        toolkit.setOptions({ pageHeight: 1000, pageWidth: 800, scale: 40 });
+        toolkit.loadData(xmlText);
+        const svg = toolkit.renderToSVG(1);
+        scoreEl.innerHTML = svg;
+      }
+
+      fileInput.addEventListener("change", async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const text = await file.text();
+        renderMusicXML(text);
+      });
+
+      loadDefault.addEventListener("click", async () => {
+        const response = await fetch("../data/score.musicxml");
+        if (!response.ok) {
+          scoreEl.textContent = "Could not load ../data/score.musicxml";
+          return;
+        }
+        const text = await response.text();
+        renderMusicXML(text);
+      });
+    </script>
+  </body>
+</html>
